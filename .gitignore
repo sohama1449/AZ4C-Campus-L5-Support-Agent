@@ -1,0 +1,28 @@
+
+# Generated customer and policy data
+data/orders.json
+data/policy.json
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*client_secret*.json
+*credentials*.json
+*recovery_code*
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
