@@ -4,11 +4,13 @@
 
 I compared three approaches:
 
-| Approach | Strength | Weakness |
-|---|---|---|
-| LLM with tool calling | Understands natural language and handles flexible conversations. | Model decisions can be inconsistent and vulnerable to prompt injection. |
-| Rule-based system | Predictable, testable, and suitable for sensitive actions. | Less flexible with unusual wording and complex conversations. |
-| Hybrid approach | Combines flexible language understanding with deterministic business rules. | More complex to build, test, and maintain. |
+Approach --> Strength --> Weakness 
+
+Approach 1 : LLM with tool calling --> Understands natural language and handles flexible conversations. --> Model decisions can be inconsistent and vulnerable to prompt injection. 
+
+Approach 2 : Rule-based system -->Predictable, testable, and suitable for sensitive actions. --> Less flexible with unusual wording and complex conversations.
+
+Approach 3 : Hybrid approach --> Combines flexible language understanding with deterministic business rules. --> More complex to build, test, and maintain. 
 
 **My choice:** I implemented a rule-based approach for the critical support workflow. Order ownership, refund eligibility, approval, and tool execution are controlled by application logic rather than trusting an LLM to make financial decisions. An LLM could later assist with language understanding, while these security controls remain deterministic.
 
@@ -48,6 +50,27 @@ I chose deterministic application-level controls for sensitive support operation
 This approach prioritizes customer privacy, financial safety, and predictable behaviour over unrestricted autonomy.
 
 **One number that shows it works:** 42 of 42 local automated tests passed (100%). This is my local test-suite result, not a claim about hidden evaluation tests.
+
+## AI Usage Disclosure
+
+I used AI tools as development assistants throughout this project, primarily for understanding the starter codebase, exploring implementation approaches, reviewing edge cases, debugging, and improving documentation.
+
+**How I used AI:**
+- **Code understanding:** Used AI to understand the existing agent architecture, tool interfaces, refund workflow, and project requirements.
+- **Design exploration:** Discussed different approaches to handling prompt injection, conversation-history attacks, customer ownership validation, and approval enforcement.
+- **Implementation support:** Used AI suggestions to explore code improvements and test scenarios. I reviewed and adapted the solutions to fit the project's requirements.
+- **Testing and debugging:** Used AI assistance to identify edge cases and strengthen test coverage, including malicious order notes, conversation-history injection, unauthorized access, and refund approval bypass attempts.
+- **Documentation:** Used AI to help structure and refine the README, research notes, and project explanation.
+
+**My contribution and responsibility:**
+
+I was responsible for understanding the system, making implementation decisions, integrating the changes, executing the tests, checking the results, and validating the final repository through a fresh clone.
+
+I independently verified the final test suite, which passed **42/42 tests** in my local environment.
+
+AI was used as an assistance tool, not as a substitute for understanding or verification. I reviewed the generated suggestions and took responsibility for the final implementation and its behavior.
+
+**Limitations:** The solution uses deterministic, rule-based checks rather than a fully autonomous security model. Pattern-based detection cannot identify every possible prompt injection attack, and the approval callback in the refund tests simulates a human approval decision rather than a production human-approval interface.
 
 ## Safety note
 

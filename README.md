@@ -209,9 +209,24 @@ Potential improvements:
 
 ## AI Usage Disclosure
 
-ChatGPT was used as a development assistant for understanding requirements, planning implementation, reviewing security edge cases, troubleshooting test failures, and improving documentation.
+I used AI tools as development assistants throughout this project, primarily for understanding the starter codebase, exploring implementation approaches, reviewing edge cases, debugging, and improving documentation.
 
-Implementation decisions and code changes were reviewed and tested during development. The final local test suite was executed with Pytest.
+**How I used AI:**
+- **Code understanding:** Used AI to understand the existing agent architecture, tool interfaces, refund workflow, and project requirements.
+- **Design exploration:** Discussed different approaches to handling prompt injection, conversation-history attacks, customer ownership validation, and approval enforcement.
+- **Implementation support:** Used AI suggestions to explore code improvements and test scenarios. I reviewed and adapted the solutions to fit the project's requirements.
+- **Testing and debugging:** Used AI assistance to identify edge cases and strengthen test coverage, including malicious order notes, conversation-history injection, unauthorized access, and refund approval bypass attempts.
+- **Documentation:** Used AI to help structure and refine the README, research notes, and project explanation.
+
+**My contribution and responsibility:**
+
+I was responsible for understanding the system, making implementation decisions, integrating the changes, executing the tests, checking the results, and validating the final repository through a fresh clone.
+
+I independently verified the final test suite, which passed **42/42 tests** in my local environment.
+
+AI was used as an assistance tool, not as a substitute for understanding or verification. I reviewed the generated suggestions and took responsibility for the final implementation and its behavior.
+
+**Limitations:** The solution uses deterministic, rule-based checks rather than a fully autonomous security model. Pattern-based detection cannot identify every possible prompt injection attack, and the approval callback in the refund tests simulates a human approval decision rather than a production human-approval interface.
 
 ## Author
 
